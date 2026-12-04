@@ -213,8 +213,47 @@ mark.todo { background: var(--mark); color: var(--mark-ink); padding: 1px 4px; b
 .foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-bottom: 14px; }
 .foot nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .foot .copy { margin-top: 6px; font-size: 12px; }
+.foot nav.langs a { font-weight: 500; color: var(--muted); }
+.foot nav.langs a[aria-current="page"] { color: var(--ink); font-weight: 700; }
 
 /* 「近日公開」のページ（web_soon）: 電話の画面を出さず、輪だけ */
 .soon-hero { min-height: 82vh; }
 .soon-hero .hero-art { min-height: 320px; }
 .soon-hero .rings b { width: 300px; height: 300px; }
+
+/* ===== 1 日の物語・すれちがい・主催者へ（2026-12-04） ===== */
+.story { padding: 24px 0 8px; }
+.story h2, .moments h2 { text-align: center; font-size: clamp(22px, 4.6vw, 30px); font-weight: 800; margin-bottom: 8px; }
+.story ol { list-style: none; margin: 0; padding: 0; }
+.step { display: grid; gap: 28px; align-items: center; justify-items: center; max-width: 1040px; margin: 0 auto; padding: 40px 20px; }
+.step .phone { width: min(260px, 64vw); }
+.step .when { font: 800 13px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .3em; color: var(--teal); margin-bottom: 12px; }
+.step h3 { font-size: clamp(22px, 4.6vw, 30px); font-weight: 800; margin-bottom: 14px; }
+.step p:not(.when) { color: var(--muted); }
+@media (min-width: 760px) {
+  .step { grid-template-columns: 1fr 1fr; justify-items: start; }
+  .step .phone { justify-self: center; }
+  .step.rev .phone { order: 2; }
+}
+.moments { max-width: 1040px; margin: 0 auto; padding: 48px 20px 24px; }
+.moments ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.moments li { padding: 26px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.moments h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; line-height: 1.6; }
+.moments li p { color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+.org { position: relative; overflow: hidden; max-width: 760px; margin: 40px auto 0; padding: 64px 24px; text-align: center; }
+.org h2 { position: relative; font-size: clamp(22px, 4.6vw, 30px); font-weight: 800; margin-bottom: 18px; }
+.org p { position: relative; color: var(--muted); }
+.rings.small { opacity: .55; }
+
+/* ===== 友達申請・プライバシー（2026-12-04） ===== */
+.friends { max-width: 1040px; margin: 0 auto; padding: 56px 20px 24px; }
+.friends h2 { text-align: center; font-size: clamp(22px, 4.6vw, 30px); font-weight: 800; margin-bottom: 14px; }
+.lead-s { text-align: center; color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+.friends ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.friends li { position: relative; padding: 26px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.friends .fno { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--teal); color: var(--teal); font: 800 14px/1 "Helvetica Neue", Arial, sans-serif; margin-bottom: 12px; }
+.friends h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; line-height: 1.6; }
+.friends li p { color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+.fnote { text-align: center; color: var(--muted); font-size: 14px; line-height: 1.9; margin: 24px auto 0; max-width: 760px; }
+.privacy { margin-top: 56px; }
+.privacy h2 { margin-bottom: 14px; }
